@@ -1,39 +1,42 @@
 # .Synopsis
 Script to create a VM (s) in Azure according stardards and perfporm after deployment tasks.
 
-# .Description
+##Description
 Script will connect to the closet domain controller to perform any AD related activities. Domain controllers returned as part of the subscription selection.
 
 > Please customise Select-MRVSubscription to specify relevant AD DS Servers.
 > Note! Cmdlet require ARM Templates to be stored in the module folder.
 
-Organizational Unit (OU) corresponding to the Resource Group name will be created under OU specified in AzureServersBaseOU parameter if it does not exist.
-	WinRM will be configured on the server to run on port 5986 with self-signed certificate.
-	Data disk will be provisioned if has not been excluded during provisioning. Script will check for RAW partitions with 100 GB size. They will be initialized, formatted and Disk Drives will be assigned. Any CD/DVD drives will be moved to Drive Letter O and further.
-	Time zone will be set to "GMT Standard Time"
+* Organizational Unit (OU) corresponding to the Resource Group name will be created under OU specified in AzureServersBaseOU parameter if it does not exist
+* WinRM will be configured on the server to run on port 5986 with self-signed certificate.
+* Data disk will be provisioned if has not been excluded during provisioning. Script will check for RAW partitions and hey will be initialised, formatted and Disk Drives will be assigned. 
+* Any CD/DVD drives will be moved to Drive Letter O and further.
+* Time zone will be set to "GMT Standard Time"
 
-    Prequisites
+## Prequisites
     * AzureRM  or AzureRM.Netcore Module.
     * Azure CLI 2.0 required to provide cross patform compatibility.
 
-  Limitations -
+## Limitations
     * If executed from none-Windows environement any Active Directory actions will be skipped as Active Directory cmdlets are currently unavailable from Linux or MacOS.
 
-  Change Log
+###   Change Log
   ----------
   v.1.0.0.0		- Moved history of the changes here
 
-  Backlog
+###   Backlog
   --------
 AttachDataVHDs - need to be added with the support of managed disks.
 Backup - add vm to Azure Backup upon creation.
 
 
-Syntax: Function has the following parameters:
+## Syntax: 
+Function has the following parameters:
 
  .Parameter VMname
 Name for the Virtual Machine that will be used to represent the VM in Azure and used as a Computer name.
 Should be formatted according to the Naming Convention.
+
  .Parameter ResourceGroupName
 Name for the Resource Group that will represent the service within the Azure and contain all the service elements.
 Should be formatted according to the Naming Convention.
@@ -221,3 +224,5 @@ New-MRVAzureVM -VMname "MRV-SH-TEST-011" -ResourceGroupName "MRV-RG-TEST-010" -V
 Add VM to backup (Recovery Service Vault)
 New-MRVAzureVM -VMname "MRV-SH-TEST-011" -ResourceGroupName "MRV-RG-TEST-010" -VMIPaddress "172.20.65.11" -SubscriptionName "MSDN_01" -VMSize "Standard_D2_v2" -ChangeControl CHG0000000 -Description "TEST" -UseExistingDisk -AttachDataVHDs -EnableBackup
 New-MRVAzureVM -VMname "MRV-SH-TEST-012" -ResourceGroupName "MRV-RG-TEST-010" -VMIPaddress "172.20.65.12" -SubscriptionName "MSDN_01" -VMSize "Standard_D1_v2" -ChangeControl CHG0000000 -Description "TEST" 
+
+***
