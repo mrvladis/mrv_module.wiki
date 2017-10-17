@@ -1,7 +1,7 @@
 # .Synopsis
 Script to create a VM (s) in Azure according stardards and perfporm after deployment tasks.
 
-##Description
+## Description
 Script will connect to the closet domain controller to perform any AD related activities. Domain controllers returned as part of the subscription selection.
 
 > Please customise Select-MRVSubscription to specify relevant AD DS Servers.
@@ -44,6 +44,8 @@ Should be formatted according to the Naming Convention.
 #####   .Parameter SubscriptionName
 Used to specify the subscription that the VM belongs to.
 
+#####   .Parameter Prefix_Main
+Prefix that is used for all objects that got created as part of the deployment.
 
 #####   .Parameter VMIPaddresses
 Specifies the IP addresses that is going to be used by VM. 
@@ -81,6 +83,10 @@ Can be one of the following values:
 'Standard_GRS',
 'Premium_LRS',
 'Standard_RAGRS'
+
+#####   .Parameter StorageDiagAccountName
+Storage Account name that will be used to store Azure Diagnostics. Storage account need to be in the same Azure Region as VM that is going to be deployed.
+If not defined - Script will check for storage account with tag "Purpose" that has value "AzureDiagnostics". If there is nothing found - script will attempt to create one.
 
 #####   .Parameter Override
 Use this option to override any existing deployment.
