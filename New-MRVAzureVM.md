@@ -1,10 +1,13 @@
-.Synopsis
-	Script to create a VM (s) in Azure according stardards and perfporm after deployment tasks.
-.Description
-    Script will connect to the closet domain controller to perform any AD related activities. Domain controllers returned as part of the subscription selection.
-    Please customise Select-MRVSubscription to specify relevant AD DS Servers.
-	Note! Cmdlet require ARM Templates to be stored in the module folder.
-	Organizational Unit (OU) corresponding to the Resource Group name will be created under OU specified in AzureServersBaseOU parameter if it does not exist.
+# .Synopsis
+Script to create a VM (s) in Azure according stardards and perfporm after deployment tasks.
+
+# .Description
+Script will connect to the closet domain controller to perform any AD related activities. Domain controllers returned as part of the subscription selection.
+
+> Please customise Select-MRVSubscription to specify relevant AD DS Servers.
+> Note! Cmdlet require ARM Templates to be stored in the module folder.
+
+Organizational Unit (OU) corresponding to the Resource Group name will be created under OU specified in AzureServersBaseOU parameter if it does not exist.
 	WinRM will be configured on the server to run on port 5986 with self-signed certificate.
 	Data disk will be provisioned if has not been excluded during provisioning. Script will check for RAW partitions with 100 GB size. They will be initialized, formatted and Disk Drives will be assigned. Any CD/DVD drives will be moved to Drive Letter O and further.
 	Time zone will be set to "GMT Standard Time"
