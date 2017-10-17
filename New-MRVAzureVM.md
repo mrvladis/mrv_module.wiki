@@ -59,7 +59,8 @@ Scrip will verify that IP address is free to use.
 
  .Parameter ChangeControl
 Reference to the Change Control in Service Now that has been raised to provision the VM.
- .Parameter Description
+
+.Parameter Description
 Text Description that will be helpful to identify the provisioned VM.
 You can receive the following error during such a deployment:
 “New-AzureRmResourceGroupDeployment : 11:59:31 AM - Creating a virtual machine from Marketplace image requires Plan information in the request. OS disk name is mrv-sh-hi-001-osdisk.”
