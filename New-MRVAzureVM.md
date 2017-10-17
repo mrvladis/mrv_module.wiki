@@ -49,7 +49,7 @@ Non-Live (DEVT)
 Enfield 2017 (EN17)
 
  .Parameter VMIPaddresses
-Specifies the IP addresses that is going to be used by VM. The list of Networks and IP addresses can be found here: https://enfield365.sharepoint.com/enfieldEA/Inf/Documents/Networks/Azure%20Networks%20and%20Subnets.xlsx?web=1
+Specifies the IP addresses that is going to be used by VM. 
 Can Accept one or multiple comma separated values. Examples:
  -VMIPaddresses “192.168.0.1” or -VMIPaddresses “192.168.0.1, 192.168.0.2, 192.168.0.3”
 Note!  If supplying multiple IP addresses -  IfaceCount parameter should be used and provide the number of IP addresses.
