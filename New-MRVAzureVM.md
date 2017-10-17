@@ -33,11 +33,11 @@ Backup - add vm to Azure Backup upon creation.
 ## Syntax: 
 Function has the following parameters:
 
-###  .Parameter VMname
+#####  .Parameter VMname
 Name for the Virtual Machine that will be used to represent the VM in Azure and used as a Computer name.
 Should be formatted according to the Naming Convention.
 
-###  .Parameter ResourceGroupName
+#####  .Parameter ResourceGroupName
 Name for the Resource Group that will represent the service within the Azure and contain all the service elements.
 Should be formatted according to the Naming Convention.
 
